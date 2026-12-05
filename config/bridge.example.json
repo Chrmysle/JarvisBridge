@@ -1,0 +1,6 @@
+{
+  "callback_hosts": [],
+  "callback_dns": "system",
+  "weixin_dns": "system",
+  "dot_notifications": false
+}

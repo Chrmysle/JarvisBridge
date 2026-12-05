@@ -1,0 +1,9 @@
+include README.md CONTRIBUTING.md CHANGELOG.md SECURITY.md AGENTS.md NOTICE.txt LICENSE uv.lock .gitignore
+include config/bridge.example.json
+recursive-include docs *.md
+include docs/history/wechat-media-dns-18.png
+recursive-include scripts *.py *.sh *.ps1
+recursive-include tests *.py
+recursive-include licenses *.txt
+recursive-include wechat_dot_bridge/codecs *.mjs *.ts *.json
+prune wechat_dot_bridge/codecs/node_modules

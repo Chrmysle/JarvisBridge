@@ -1,0 +1,55 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "wechat-dot-bridge"
+version = "0.1.0"
+description = "Chat with your existing OpenAI dot from WeChat"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE", "NOTICE.txt", "licenses/*.txt"]
+dependencies = [
+    "cryptography>=51.0.1,<52",
+    "Pillow>=13.0.0,<14",
+    "mcp>=2.3.0,<2.4",
+    "starlette>=1.7,<2",
+    "uvicorn>=0.54,<0.55",
+    "anyio>=4.9,<5",
+    "jsonschema>=4.20,<5",
+    "httpcore>=1.0.9,<1.1",
+    "standardwebhooks>=1.0.0,<2",
+    "pywin32==312; sys_platform == 'win32'",
+]
+
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Operating System :: POSIX :: Linux",
+    "Operating System :: MacOS :: MacOS X",
+    "Operating System :: Microsoft :: Windows",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+]
+
+[dependency-groups]
+dev = ["ruff>=0.14,<0.15", "setuptools>=77", "build>=1.2,<2", "imageio-ffmpeg==0.6.0"]
+
+[tool.ruff]
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E9", "F63", "F7", "F82"]
+
+[project.optional-dependencies]
+setup = ["qrcode==8.2"]
+
+[project.scripts]
+wechat-dot-bridge = "wechat_dot_bridge.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["wechat_dot_bridge*"]
+exclude = ["wechat_dot_bridge.codecs.node_modules*"]
+
+[tool.setuptools.package-data]
+wechat_dot_bridge = ["codecs/*.mjs", "codecs/*.ts", "codecs/*.json"]
