@@ -1,15 +1,20 @@
 # 开源发布
 
-仓库名用 **`wechat-dot-bridge`**，展示名为 **WeChat Dot Bridge**，与 Python 包和命令名一致。
+仓库和项目首页使用 **JarvisBridge**。Python 包和 CLI 仍沿用 `wechat-dot-bridge`，已有部署可继续使用原命令。
 
 GitHub 简介：
 
 > 在微信里和已有的 OpenAI dot 聊天，支持文字、图片和文件。
 
-Topics：`wechat`、`weixin`、`openai`、`mcp`、`mcp-events`、`python`。
+GitHub 主题建议使用 `wechat`、`weixin`、`openai`、`mcp`、`mcp-events`、`python`。
 
 首次发行标题可用 `v0.1.0 · 实验性版本`。说明用途、安装入口和支持范围即可，不把自动化测试写成所有账号均已通过微信端验收。
 
-发布前按 [贡献指南](../CONTRIBUTING.md#发布)检查产物、许可与实际安装，按 [安全报告说明](../SECURITY.md#开源仓库设置)准备私密报告入口。正式打标签时把 CHANGELOG 的 Unreleased 整理为该版本记录。
+## 首次公开前核对
+
+- 扫描将公开的 Git 引用和提交历史，人工核对截图、历史文档、分支、标签、Issue、PR、发布附件和 Actions 日志，只保留可公开的材料。
+- 按贡献指南核对锁文件、源码包、wheel 和许可证。保留上游 MIT 版权及第三方声明。[贡献指南](../CONTRIBUTING.md#发布) · [第三方声明](../NOTICE.txt)
+- 记录各系统的 CI 范围和真实微信验收结果。Windows 全量测试、自启动、长期运行和 Linux 目标主机部署以实际结果为准。[性能与验证范围](PERFORMANCE.md)
+- 确认可公开后修改仓库可见性，启用并验证私密漏洞报告入口。发布标签前将对应变更归档到版本记录。[安全报告](../SECURITY.md#开源仓库设置) · [变更记录](../CHANGELOG.md)
 
 公开的是桥接源码。每个部署仍使用自己的私人 Tunnel 和插件，运行目录、凭据、绑定和消息留在本机。
