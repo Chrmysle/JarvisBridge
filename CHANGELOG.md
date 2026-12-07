@@ -1,6 +1,6 @@
 # 变更记录
 
-当前版本为实验性 / Early Access。支持 Linux / systemd、本人单账号私聊，微信接入已有 dot。尚未确认的功能边界见 [能力对照](docs/CAPABILITIES.md)，真人证据见 [历史记录](docs/history/REAL_VALIDATION.md)。
+当前为实验性版本，面向本人单账号私聊。平台部署和功能验证范围见 [跨平台部署](docs/CROSS_PLATFORM.md)及 [能力对照](docs/CAPABILITIES.md)。
 
 ## Unreleased
 
@@ -34,6 +34,8 @@
 
 ### 新增
 
+- 提供 macOS、Windows 和 Linux 的原生 Python 部署。Windows 新增私有目录 DACL、PowerShell 启停和任务计划脚本，macOS 和 Linux 提供用户级服务安装方式。
+- 支持官方 Tunnel 精简运行时、跨平台备份恢复和用合成消息测量桥接延迟。平台实测范围见 [性能报告](docs/PERFORMANCE.md)。
 - 文档按当前指南与历史记录整理，保留完整审查证据并补充导航。
 - 延迟报告区分 SDK 读请求派发与工作线程排队，旧记录无观测时保持空值。
 - 精简项目首页，安装步骤、工具清单和开源发布资料放入对应文档，补充社区运行依赖的来源与许可说明。

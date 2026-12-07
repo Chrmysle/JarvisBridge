@@ -1,29 +1,8 @@
-# WeChat Dot Bridge
+# JarvisBridge
 
-## Jarvis Bridge 跨平台部署
+通过微信与已有的 OpenAI Dot 私聊。JarvisBridge 在本机运行，接收微信来信并通过 MCP Events 交给原有 Dot，再把进度、回复和已配置的任务通知发回微信。
 
-使用原有 Dot 接收微信文字与附件，由同一个 Dot 调用工具回复。私人插件可显式启用主动提醒与任务结果推送。核心运行时支持 macOS、Windows 和 Linux 的原生 Python 环境。
-
-- [扫码、私人 Tunnel、Windows 自启动与 macOS / Linux 部署](docs/CROSS_PLATFORM.md)
-- [消息链路、SQLite 和平台适配](docs/ARCHITECTURE.md)
-- [参考项目、权限与依赖审查](docs/RESEARCH.md)
-- [实测性能、稳定性和待验收项目](docs/PERFORMANCE.md)
-
-为本机 webhook 和自动化提供微信通知接口，也支持在微信里和已有的 OpenAI dot 聊天。
-
-你发来文字、图片或文件，桥接把来信交给 dot，再把它的回复送回同一个微信对话。模型能力仍由原 dot 提供，桥接本身只负责消息收发。
-
-## 从本机发通知
-
-已有桥接服务会在私有状态目录创建 `notify.sock`。调用方只需提交事件的唯一键和消息正文：
-
-```bash
-curl --unix-socket "$WDB_STATE/notify.sock" http://localhost/v1/notifications \
-  -H 'Content-Type: application/json' -H 'Idempotency-Key: backup-2026-01-01' \
-  -d '{"text":"服务器备份完成"}'
-```
-
-返回的 ID 可用来查询发送状态。只使用通知接口时，完成微信绑定后用 `serve-local` 启动，无需 dot 或 Tunnel。[本机接口与启动说明](docs/NOTIFICATIONS.md)
+**当前为 0.1.0 实验性版本，面向本人单账号私聊。** 支持原生 Python 部署，提供 macOS、Windows 和 Linux 启动方式。Windows 自启动与长期运行、目标 Linux 云主机部署仍待完整实机验收。
 
 ## 能做什么
 
@@ -31,27 +10,28 @@ curl --unix-socket "$WDB_STATE/notify.sock" http://localhost/v1/notifications \
 - 收取和回传图片、文件、视频，读取文本附件，处理引用内容。
 - 接收微信语音及平台提供的转写；其他音频转换需要可选编解码器。
 - 保存待处理消息和发送状态，提供输入提示、备份与故障恢复。
+- 通过私人插件发送已配置的 Dot 提醒与任务结果。macOS / Linux 也可通过本机 Unix socket 提交通知。
 
-当前是 **0.1.0 实验性版本**，面向本人单账号私聊。Windows 任务计划程序和 Linux 云主机仍待实机部署验收。具体能力和微信端确认情况见 [能力说明](docs/CAPABILITIES.md)。
+各能力的验证范围见 [能力与微信端验收记录](docs/CAPABILITIES.md)。
 
 ## 开始使用
 
 接入 dot 聊天需要已有 dot、个人开发者插件权限，以及仅自己可用的 [Secure MCP Tunnel](https://developers.openai.com/api/docs/guides/secure-mcp-tunnels) 和 [MCP Events](https://developers.openai.com/plugins/build/mcp-events) 能力。先确认账户具备这些条件，再准备 Python 3.11+ 和 uv。
 
-在源码目录安装锁定的依赖：
+在源码目录安装锁定的依赖。
 
 ```bash
 uv sync --locked --all-extras
 ```
 
-接下来按 [安装指南](docs/INSTALL.md)准备本机服务和微信绑定，再按 [dot 接入说明](docs/DOT_SETUP.md)连接你原来的 dot。安装脚本会生成配置，服务由你确认后启动。
+按跨平台部署指南安装官方 Tunnel 运行时、微信扫码绑定，再把私人插件接入已有 Dot。[跨平台部署](docs/CROSS_PLATFORM.md) · [Dot 接入](docs/DOT_SETUP.md)
 
 插件应只供自己使用。消息和附件保存在本机私有目录；dot 读取后的内容仍会进入你的 OpenAI 会话。发送结果不确定时会保留 `uncertain`，由你核对后处理。
 
 ## 文档
 
-- [安装](docs/INSTALL.md) · [连接 dot 与工具清单](docs/DOT_SETUP.md)
-- [排查、升级和备份](docs/OPERATIONS.md) · [微信端验收](docs/ACCEPTANCE.md)
+- [本机通知接口](docs/NOTIFICATIONS.md) · [排查、升级和备份](docs/OPERATIONS.md) · [微信端验收步骤](docs/ACCEPTANCE.md)
+- [架构](docs/ARCHITECTURE.md) · [上游与依赖调查](docs/RESEARCH.md) · [性能报告](docs/PERFORMANCE.md)
 - [贡献指南](CONTRIBUTING.md) · [变更记录](CHANGELOG.md) · [安全报告](SECURITY.md)
 
 ## 实现与致谢
